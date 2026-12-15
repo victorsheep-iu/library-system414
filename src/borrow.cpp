@@ -59,6 +59,7 @@ book* returnBook(book *head) {
  * 特色功能：借阅统计与报表
  * 1) 总体统计：藏书总数、在馆数、借出数、库存总价值、总借阅次数
  * 2) 借阅排行：按累计借阅次数降序输出 TOP N
+ * 3) 按作者分组统计
  */
 void statistics(book *head) {
     int total = 0, borrowed = 0, inLibrary = 0, totalBorrowTimes = 0;
@@ -108,6 +109,43 @@ void statistics(book *head) {
         std::cout << "    借阅次数：" << all[i]->borrowCount << "\n";
         shown++;
     }
+    
+   // ========== 新增：按作者分组统计 ==========
+    std::map<std::string, std::vector<book*>> authorGroup;
+    p = head->next;
+    while(p != nullptr){
+        authorGroup[p->author].push_back(p);
+        p = p->next;
+    }
+    std::cout << "\n---- 按作者分组统计 ----\n";
+    std::cout << std::left
+              << std::setw(16) << "作者"
+              << std::setw(8) << "总册数"
+              << std::setw(8) << "在馆"
+              << std::setw(8) << "借出"
+              << std::setw(12) << "总借阅次数"
+              << "\n";
+    std::cout << "--------------------------------------------------------\n";
+    for(auto &entry : authorGroup){
+        std::string authorName = entry.first;
+        auto &bookList = entry.second;
+        int cntAll = bookList.size();
+        int cntIn = 0, cntOut = 0;
+        int sumBor = 0;
+        for(book *bk : bookList){
+            sumBor += bk->borrowCount;
+            if(bk->borrowed) cntOut++;
+            else cntIn++;
+        }
+        std::cout << std::left
+                  << std::setw(16) << authorName
+                  << std::setw(8) << cntAll
+                  << std::setw(8) << cntIn
+                  << std::setw(8) << cntOut
+                  << std::setw(12) << sumBor
+                  << "\n";
+    }
+    // ==========================================
 
     // 当前在借图书清单
     std::cout << "\n---- 当前在借图书 ----\n";
