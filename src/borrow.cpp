@@ -9,6 +9,7 @@
 /**
  * 借阅图书
  * 未找到 -> 提示；已借出 -> 提示；未借出 -> 置为已借出，记录借阅人编号，借阅次数+1
+ * 修复了借书人为空字符时的默认处理，->输出：“无法借阅” 并且拒绝借阅请求
  */
 book* borrowBook(book *head) {
     int id = readInt("请输入要借阅的图书编号：");
@@ -24,7 +25,11 @@ book* borrowBook(book *head) {
     std::cout << "请输入借书人编号：";
     std::string no; std::getline(std::cin, no);
     no = trim(no);
-    if (no.empty()) no = "0";
+    if (no.empty()) 
+    {
+         std::cout<<"无借书人编号，无法借阅！\n";
+         return head;
+    }
 
     p->borrowed = true;
     p->borrowerNo = no;
