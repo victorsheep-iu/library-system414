@@ -25,7 +25,7 @@ book* borrowBook(book *head) {
     std::cout << "请输入借书人编号：";
     std::string no; std::getline(std::cin, no);
     no = trim(no);
-    if (no.empty()) 
+    if (no.empty())      // 对物借书人编号情况下默认选项的修改
     {
          std::cout<<"无借书人编号，无法借阅！\n";
          return head;
@@ -116,7 +116,7 @@ void statistics(book *head) {
         shown++;
     }
     
-   // ========== 新增：按作者分组统计 ==========
+   // ========== 新增：按作者分组统计的实现 ==========
     std::map<std::string, std::vector<book*>> authorGroup;
     p = head->next;
     while(p != nullptr){
