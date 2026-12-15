@@ -29,6 +29,7 @@ static void apply(book *p, const BookData &d) {
 /**
  * 插入排序：对单链表结点的数据域排序，不改变链表指针结构
  * byPrice = false 按编号升序；true 按价格升序
+ * 时间复杂度：最坏与平均 O(n^2)，最好（原本已有序）O(n)
  */
 static void insertionSort(book *head, bool byPrice) {
     std::vector<book*> nodes;
@@ -50,8 +51,13 @@ static void insertionSort(book *head, bool byPrice) {
 
 // 按编号排序
 void sortById(book *head) {
-    if (head->next == NULL || head->next->next == NULL) {
-        std::cout << "图书数量不足，无需排序。\n";
+    if (head->next == NULL) {                  // 空表：没有数据可排
+        std::cout << "图书馆里没有书，无法排序！\n";
+        return;
+    }
+    if (head->next->next == NULL) {            // 只有 1 条记录：无需排序
+        std::cout << "当前只有 1 条记录，无需排序，内容如下：\n";
+        printBooks(head);
         return;
     }
     insertionSort(head, false);
@@ -61,8 +67,13 @@ void sortById(book *head) {
 
 // 按价格排序
 void sortByPrice(book *head) {
-    if (head->next == NULL || head->next->next == NULL) {
-        std::cout << "图书数量不足，无需排序。\n";
+    if (head->next == NULL) {
+        std::cout << "图书馆里没有书，无法排序！\n";
+        return;
+    }
+    if (head->next->next == NULL) {
+        std::cout << "当前只有 1 条记录，无需排序，内容如下：\n";
+        printBooks(head);
         return;
     }
     insertionSort(head, true);
