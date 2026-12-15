@@ -31,6 +31,8 @@ book* deleteBook(book *head) {
 /**
  * 修改图书信息
  * 按编号查找，选择要修改的字段；不允许修改借阅状态
+ * 修改成功后立即回显该图书修改后的完整信息，方便用户核对
+ * 返回值：链表头指针（只改数据域，头指针不变）
  */
 book* updateBook(book *head) {
     int id = readInt("请输入要修改的图书编号：");
@@ -42,35 +44,50 @@ book* updateBook(book *head) {
     std::cout << "找到图书：\n";
     printHeader();
     printBook(p);
+
     std::cout << "请选择要修改的内容：1-书名  2-作者  3-出版社  4-价格  0-取消\n";
     int choice = readInt("请选择：");
-    std::cout << "当前值：" ;
+
+    bool changed = false;              // 标记本次是否真的修改了字段
+
     if (choice == 1) {
-        std::cout << p->name << "\n";
+        std::cout << "当前书名：" << p->name << "\n";
         std::cout << "请输入新书名：";
-        std::string v; std::getline(std::cin, v);
+        std::string v;
+        std::getline(std::cin, v);
         p->name = trim(v);
-        std::cout << "修改成功！\n";
+        changed = true;
     } else if (choice == 2) {
-        std::cout << p->author << "\n";
+        std::cout << "当前作者：" << p->author << "\n";
         std::cout << "请输入新作者：";
-        std::string v; std::getline(std::cin, v);
+        std::string v;
+        std::getline(std::cin, v);
         p->author = trim(v);
-        std::cout << "修改成功！\n";
+        changed = true;
     } else if (choice == 3) {
-        std::cout << p->press << "\n";
+        std::cout << "当前出版社：" << p->press << "\n";
         std::cout << "请输入新出版社：";
-        std::string v; std::getline(std::cin, v);
+        std::string v;
+        std::getline(std::cin, v);
         p->press = trim(v);
-        std::cout << "修改成功！\n";
+        changed = true;
     } else if (choice == 4) {
-        std::cout << p->price << "\n";
+        std::cout << "当前价格：" << p->price << "\n";
         p->price = readDouble("请输入新价格：");
-        std::cout << "修改成功！\n";
+        changed = true;
     } else if (choice == 0) {
         std::cout << "已取消修改。\n";
+        return head;
     } else {
         std::cout << "输入有误，修改取消！\n";
+        return head;
+    }
+
+    // 修改完成后回显整条记录，让用户确认"改的是哪一条、改成了什么"
+    if (changed) {
+        std::cout << "修改成功！修改后的图书信息如下：\n";
+        printHeader();
+        printBook(p);
     }
     return head;
 }
