@@ -2,12 +2,22 @@
 #include <iostream>
 #include <string>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 /**
  * 图书管理系统 主程序
  * 采用模块化设计，主函数仅负责菜单调度与数据加载/保存，
  * 各功能模块分别在独立源文件中实现。
  */
 int main() {
+#ifdef _WIN32
+    // Windows 控制台默认使用 GBK(936)，这里切换为 UTF-8，保证中文输出正常显示
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
     const std::string dataFile = "data/books.txt";
 
     // 启动时从文件加载初始数据
