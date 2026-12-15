@@ -35,8 +35,10 @@ C 语言程序设计课程设计 —— 图书管理系统
 在项目根目录执行：
 
 ```bash
-g++ -std=c++11 -Wall -Wextra src/*.cpp -o library-system.exe
+g++ -std=c++11 -static -Wall -Wextra src/*.cpp -o library-system.exe
 ```
+
+也可直接用 Code::Blocks 打开项目根目录的 `library-system414.cbp`，按 F9 编译、F8 运行（Debug / Release 两个目标均已配置静态链接和工作目录）。
 
 ### 运行
 
@@ -44,7 +46,7 @@ g++ -std=c++11 -Wall -Wextra src/*.cpp -o library-system.exe
 ./library-system.exe
 ```
 
-程序启动后显示主菜单，按提示输入功能编号即可操作。也可在启动时选择数据文件，默认使用 `data/books.txt`。
+程序启动后显示主菜单，按提示输入功能编号即可操作，默认从 `data/books.txt` 加载数据。
 
 ## 五、数据文件格式
 

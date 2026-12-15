@@ -5,6 +5,8 @@
 *.dll
 *.a
 *.lib
+bin/
+obj/
 
 # IDE / 编辑器
 .vscode/
