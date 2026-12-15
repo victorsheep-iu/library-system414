@@ -13,6 +13,7 @@ obj/
 .idea/
 *.swp
 *~
+*.layout
 
 # 系统文件
 Thumbs.db

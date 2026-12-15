@@ -19,6 +19,9 @@
 					<Add option="-Wextra" />
 					<Add option="-static" />
 				</Compiler>
+				<Linker>
+					<Add option="-static" />
+				</Linker>
 			</Target>
 			<Target title="Release">
 				<Option output="bin/Release/library-system.exe" prefix_auto="1" extension_auto="1" />
@@ -32,6 +35,9 @@
 					<Add option="-Wall" />
 					<Add option="-static" />
 				</Compiler>
+				<Linker>
+					<Add option="-static" />
+				</Linker>
 			</Target>
 		</Build>
 		<Compiler>
