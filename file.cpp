@@ -7,7 +7,7 @@
 /**
  * 从文件读取图书信息，构建带头结点的单链表
  * 文件格式：编号|书名|作者|出版社|价格|借阅人编号|借阅标志|借阅次数
- * 读取时统计总行数与成功加载条数，便于发现文件与内存数据不一致
+ * 读取时统计总行数、空行/纯空格行数、格式错误行数，便于发现脏数据
  */
 book* reader(const std::string &filename) {
     book *head = new book();          // 头结点
@@ -23,12 +23,17 @@ book* reader(const std::string &filename) {
     std::string line;
     int total = 0;        // 文件总行数
     int success = 0;      // 成功载入的记录数
+    int blank = 0;        // 空行与纯空格行
     int skipped = 0;      // 字段不足的格式错误行
 
     while (std::getline(fin, line)) {
         total++;
+        // 去掉首尾空白：空行、只有空格/制表符的行、行尾的 \r 都在这里被清掉
         line = trim(line);
-        if (line.empty()) continue;
+        if (line.empty()) {
+            blank++;
+            continue;
+        }
 
         std::string fields[8];
         std::stringstream ss(line);
@@ -64,6 +69,7 @@ book* reader(const std::string &filename) {
     // 行数统计日志：读了多少行、装了几条、丢了几行，一眼能对上
     std::cout << "读取文件 " << filename << "：共 " << total << " 行，成功加载 "
               << success << " 条图书信息";
+    if (blank > 0) std::cout << "，跳过空行/纯空格行 " << blank << " 行";
     if (skipped > 0) std::cout << "，跳过格式错误的行 " << skipped << " 行";
     std::cout << "。\n";
 
