@@ -3,7 +3,7 @@
 # 用法：powershell -ExecutionPolicy Bypass -File tools\打包.ps1
 #       powershell -ExecutionPolicy Bypass -File tools\打包.ps1 -OutDir D:\提交 -Verify
 # 参数：-OutDir 输出目录（默认为仓库上一级的 dist 目录）
-#       -Verify 打包前先跑 tools\自检.ps1，未通过则中止打包
+#       -Verify 打包前先跑 tools\自检.ps1（20 条用例），未通过则中止打包
 # 退出码：0 打包成功；1 打包失败或校验未通过
 
 [CmdletBinding()]
@@ -46,7 +46,7 @@ if ($Verify) {
     }
 } else {
     Write-Host ''
-    Write-Host '=== 2/4 跳过自检（加 -Verify 参数可在打包前跑 9 条回归）==='
+    Write-Host '=== 2/4 跳过自检（加 -Verify 参数可在打包前跑 20 条用例）==='
 }
 
 Write-Host ''
