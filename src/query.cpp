@@ -1,6 +1,7 @@
 #include "book.h"
 #include <iostream>
 #include <string>
+#include <cctype>
 
 // 辅助：按编号查找结点，找到返回指针，未找到返回 NULL
 book* findById(book *head, int id) {
@@ -12,9 +13,18 @@ book* findById(book *head, int id) {
     return NULL;
 }
 
-// 判断子串 sub 是否为 s 的一部分（部分匹配）
+// 转小写副本：只处理 ASCII 字母，中文等多字节字符（>127）原样保留
+static std::string toLowerCopy(const std::string &s) {
+    std::string r = s;
+    for (size_t i = 0; i < r.size(); ++i) {
+        r[i] = (char)std::tolower((unsigned char)r[i]);
+    }
+    return r;
+}
+
+// 判断子串 sub 是否为 s 的一部分（部分匹配，英文不区分大小写）
 static bool contains(const std::string &s, const std::string &sub) {
-    return s.find(sub) != std::string::npos;
+    return toLowerCopy(s).find(toLowerCopy(sub)) != std::string::npos;
 }
 
 // 按编号查询
@@ -30,15 +40,18 @@ void selectById(book *head) {
     }
 }
 
-// 按书名部分查询
+// 按书名部分查询（英文不区分大小写）
 void selectByName(book *head) {
     std::cout << "请输入要查询的书名（支持部分匹配）：";
     std::string name;
     std::getline(std::cin, name);
     name = trim(name);
+    if (name.empty()) {
+        std::cout << "输入不能为空，已取消查询！\n";
+        return;
+    }
     int found = 0;
     book *p = head->next;
-    std::cout << "----------------------------------------------------------------------------------------\n";
     while (p != NULL) {
         if (contains(p->name, name)) {
             if (found == 0) printHeader();
@@ -54,15 +67,18 @@ void selectByName(book *head) {
     }
 }
 
-// 按作者部分查询
+// 按作者部分查询（英文不区分大小写）
 void selectByAuthor(book *head) {
     std::cout << "请输入要查询的作者（支持部分匹配）：";
     std::string author;
     std::getline(std::cin, author);
     author = trim(author);
+    if (author.empty()) {
+        std::cout << "输入不能为空，已取消查询！\n";
+        return;
+    }
     int found = 0;
     book *p = head->next;
-    std::cout << "----------------------------------------------------------------------------------------\n";
     while (p != NULL) {
         if (contains(p->author, author)) {
             if (found == 0) printHeader();
