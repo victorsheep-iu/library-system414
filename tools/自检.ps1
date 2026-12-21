@@ -201,6 +201,19 @@ if ($rec.Count -ge 12) { $tail = @($rec[($rec.Count - 12)..($rec.Count - 1)]) }
 $ok = ($tail.Count -eq 12) -and ($tail[0] -match '^1001') -and ($tail[0] -match '9\.90')
 Report 'T46 改价后重排位置正确' $ok ('排序结果首条是否为 1001 且价格 9.90：{0}' -f $ok)
 
+# T39 同价格记录顺序稳定（插入排序是稳定排序，同价保持插入先后）
+# 注意：$fullData 经 -replace 后末尾没有换行，拼接新记录前必须补一个 "`n"，否则会和 1012 粘成一行
+$t39Data = $fullData + "`n" + "1013|数据库原理|王珊|高等教育出版社|45.00|0|0|0"
+$o = Invoke-Case 'T39' $t39Data "5`n2`n`n0`n`n0`n0`n"
+$rec = @(Get-RecordLines $o)
+$idx1001 = -1; $idx1013 = -1
+for ($i = 0; $i -lt $rec.Count; $i++) {
+    if ($rec[$i] -match '^1001\s') { $idx1001 = $i }
+    if ($rec[$i] -match '^1013\s') { $idx1013 = $i }
+}
+$ok = ($rec.Count -eq 13) -and ($idx1001 -ge 0) -and ($idx1013 -eq ($idx1001 + 1))
+Report 'T39 同价记录顺序稳定' $ok ('记录数={0}，1001位置={1}，1013位置={2}' -f $rec.Count, $idx1001, $idx1013)
+
 # ---------- 全菜单冒烟：确认任何人的改动没有弄坏其他模块 ----------
 # 以下用例按当前 src 的实际行为断言，覆盖查询、删除、插入、借阅、归还、统计、保存七个模块。
 # 说明：这是"防止改坏"的冒烟，不是对文档承诺的验收；文档与实现的差距记录在 docs\11-合并后一致性核对表.md。
@@ -269,6 +282,21 @@ Pop-Location
 $o = Get-Content -LiteralPath (Join-Path $dir 'out.txt') -Raw -Encoding UTF8
 $savedLines = @((Get-Content -LiteralPath (Join-Path $dir 'data\books.txt') -Encoding UTF8) | Where-Object { $_.Trim() -ne '' })
 Report 'S11 保存后文件仍为 12 条' (($o -match '保存成功') -and ($savedLines.Count -eq 12)) ('保存提示={0}，文件行数={1}' -f ($o -match '保存成功'), $savedLines.Count)
+
+# S12 按作者查询英文小写 thomas（不区分大小写，对应 T36）
+$o = Invoke-Case 'S12' $fullData "1`n3`nthomas`n`n0`n`n0`n0`n"
+$rec = @(Get-RecordLines $o)
+Report 'S12 按作者小写 thomas 命中' (($o -match '共找到 1 本图书') -and ($rec.Count -eq 1) -and ($rec[0] -match '算法导论')) ('记录数={0}' -f $rec.Count)
+
+# S13 按书名空输入被拦截（对应 T37）
+$o = Invoke-Case 'S13' $fullData "1`n2`n`n`n0`n`n0`n0`n"
+$rec = @(Get-RecordLines $o)
+Report 'S13 书名空输入被拦截' (($o -match '输入不能为空，已取消查询') -and ($rec.Count -eq 0)) ('提示={0} 记录数={1}' -f ($o -match '输入不能为空'), $rec.Count)
+
+# S14 按书名全角括号部分匹配（对应 T38）
+$o = Invoke-Case 'S14' $fullData "1`n2`n（C语言版）`n`n0`n`n0`n0`n"
+$rec = @(Get-RecordLines $o)
+Report 'S14 全角括号部分匹配' (($o -match '共找到 1 本图书') -and ($rec.Count -eq 1) -and ($rec[0] -match '数据结构')) ('记录数={0}' -f $rec.Count)
 
 # ---------- 3. 汇总 ----------
 Write-Host ''
