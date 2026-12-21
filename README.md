@@ -100,7 +100,7 @@ g++ -std=c++11 -static -Wall -Wextra src/*.cpp -o library-system.exe
 
 | 成员 | 学号 | 负责模块 | 主要函数 |
 |------|------|----------|----------|
-| 胡楚洋（组长） | 26123710 | 总体设计、数据结构与链表基础操作 | `Book` 结构体、`insertBook`、`deleteBook`、`reader` |
+| 胡楚洋（组长） | 26123710 | 总体设计、数据结构与链表基础操作 | `book` 结构体、`insertBook`、`deleteBook`、`reader` |
 | 童一宸 | 26123709 | 查询模块与文件读写 | `select` / `selectById` / `selectByName` / `selectByAuthor` / `selectAll`、`infoToFile` |
 | 柏辰铭 | 26123711 | 修改、排序模块 | `updateBook`、`sort` / `sortById` / `sortByPrice`、`printBooks` / `printBook` |
 | 陈子睿 | 26123712 | 借阅归还、特色功能与测试 | `borrowBook`、`returnBook`、借阅统计报表、测试用例与调试记录 |

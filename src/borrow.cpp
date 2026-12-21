@@ -9,7 +9,7 @@
 /**
  * 借阅图书
  * 未找到 -> 提示；已借出 -> 提示；未借出 -> 置为已借出，记录借阅人编号，借阅次数+1
- * 修复了借书人为空字符时的默认处理，->输出：“无法借阅” 并且拒绝借阅请求
+ * 借书人编号不能为空；为空时输出“无法借阅”并拒绝本次借阅
  */
 book* borrowBook(book *head) {
     int id = readInt("请输入要借阅的图书编号：");
@@ -25,10 +25,9 @@ book* borrowBook(book *head) {
     std::cout << "请输入借书人编号：";
     std::string no; std::getline(std::cin, no);
     no = trim(no);
-    if (no.empty())      // 对物借书人编号情况下默认选项的修改
-    {
-         std::cout<<"无借书人编号，无法借阅！\n";
-         return head;
+    if (no.empty()) {    // 借书人编号为空时拒绝借阅，避免统计里出现空白借阅人
+        std::cout << "无借书人编号，无法借阅！\n";
+        return head;
     }
 
     p->borrowed = true;
@@ -120,7 +119,9 @@ void statistics(book *head) {
     std::map<std::string, std::vector<book*>> authorGroup;
     p = head->next;
     while(p != nullptr){
-        authorGroup[p->author].push_back(p);
+        // 作者字段为空时单独归组，避免统计表里出现空行
+        std::string key = p->author.empty() ? "(未知作者)" : p->author;
+        authorGroup[key].push_back(p);
         p = p->next;
     }
     std::cout << "\n---- 按作者分组统计 ----\n";
