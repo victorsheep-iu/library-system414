@@ -1,9 +1,7 @@
 #ifndef BOOK_H
 #define BOOK_H
-
 #include <string>
 
-// 课程项目统一使用标准命名空间，声明与调用都不再写 std:: 前缀
 using namespace std;
 
 /**
