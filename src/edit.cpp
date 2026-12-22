@@ -19,20 +19,20 @@ book* deleteBook(book *head) {
     int id = readInt("请输入要删除的图书编号：");
     book *prev = head;
     book *p = head->next;
-    while (p != NULL && p->id != id) {
+    while (p != nullptr && p->id != id) {
         prev = p;
         p = p->next;
     }
-    if (p == NULL) {
-        std::cout << "没有这本书，删除失败！\n";
+    if (p == nullptr) {
+        cout << "没有这本书，删除失败！\n";
         return head;
     }
     if (p->borrowed) {
-        std::cout << "该书当前已借出，请先归还再删除！\n";
+        cout << "该书当前已借出，请先归还再删除！\n";
         return head;
     }
     prev->next = p->next;
-    std::cout << "删除成功！已删除《" << p->name << "》。\n";
+    cout << "删除成功！已删除《" << p->name << "》。\n";
     delete p;
     return head;
 }
@@ -57,55 +57,55 @@ book* deleteBook(book *head) {
 book* updateBook(book *head) {
     int id = readInt("请输入要修改的图书编号：");
     book *p = findById(head, id);
-    if (p == NULL) {
-        std::cout << "没有这本书，修改失败！\n";
+    if (p == nullptr) {
+        cout << "没有这本书，修改失败！\n";
         return head;
     }
-    std::cout << "找到图书：\n";
+    cout << "找到图书：\n";
     printHeader();
     printBook(p);
 
-    std::cout << "请选择要修改的内容：1-书名  2-作者  3-出版社  4-价格  0-取消\n";
+    cout << "请选择要修改的内容：1-书名  2-作者  3-出版社  4-价格  0-取消\n";
     int choice = readInt("请选择：");
 
     bool changed = false;              // 标记本次是否真的修改了字段
 
     if (choice == 1) {
-        std::cout << "当前书名：" << p->name << "\n";
-        std::cout << "请输入新书名：";
-        std::string v;
-        std::getline(std::cin, v);
+        cout << "当前书名：" << p->name << "\n";
+        cout << "请输入新书名：";
+        string v;
+        getline(cin, v);
         p->name = trim(v);
         changed = true;
     } else if (choice == 2) {
-        std::cout << "当前作者：" << p->author << "\n";
-        std::cout << "请输入新作者：";
-        std::string v;
-        std::getline(std::cin, v);
+        cout << "当前作者：" << p->author << "\n";
+        cout << "请输入新作者：";
+        string v;
+        getline(cin, v);
         p->author = trim(v);
         changed = true;
     } else if (choice == 3) {
-        std::cout << "当前出版社：" << p->press << "\n";
-        std::cout << "请输入新出版社：";
-        std::string v;
-        std::getline(std::cin, v);
+        cout << "当前出版社：" << p->press << "\n";
+        cout << "请输入新出版社：";
+        string v;
+        getline(cin, v);
         p->press = trim(v);
         changed = true;
     } else if (choice == 4) {
-        std::cout << "当前价格：" << p->price << "\n";
+        cout << "当前价格：" << p->price << "\n";
         p->price = readDouble("请输入新价格：");
         changed = true;
     } else if (choice == 0) {
-        std::cout << "已取消修改。\n";
+        cout << "已取消修改。\n";
         return head;
     } else {
-        std::cout << "输入有误，修改取消！\n";
+        cout << "输入有误，修改取消！\n";
         return head;
     }
 
     // 修改完成后回显整条记录，让用户确认"改的是哪一条、改成了什么"
     if (changed) {
-        std::cout << "修改成功！修改后的图书信息如下：\n";
+        cout << "修改成功！修改后的图书信息如下：\n";
         printHeader();
         printBook(p);
     }
@@ -118,32 +118,32 @@ book* updateBook(book *head) {
  */
 void insertBook(book *head) {
     int id = readInt("请输入新图书编号：");
-    if (findById(head, id) != NULL) {
-        std::cout << "已经有这本书了（编号重复），插入失败！\n";
+    if (findById(head, id) != nullptr) {
+        cout << "已经有这本书了（编号重复），插入失败！\n";
         return;
     }
     book *node = new book();
     node->id = id;
-    std::cout << "请输入书名：";
-    std::string v; std::getline(std::cin, v);
+    cout << "请输入书名：";
+    string v; getline(cin, v);
     node->name = trim(v);
-    std::cout << "请输入作者：";
-    std::getline(std::cin, v);
+    cout << "请输入作者：";
+    getline(cin, v);
     node->author = trim(v);
-    std::cout << "请输入出版社：";
-    std::getline(std::cin, v);
+    cout << "请输入出版社：";
+    getline(cin, v);
     node->press = trim(v);
     node->price = readDouble("请输入价格：");
     node->borrowerNo = "0";
     node->borrowed = false;
     node->borrowCount = 0;
-    node->next = NULL;
+    node->next = nullptr;
 
     book *tail = head;
-    while (tail->next != NULL) tail = tail->next;
+    while (tail->next != nullptr) tail = tail->next;
     tail->next = node;
 
-    std::cout << "新增成功！新增图书信息如下：\n";
+    cout << "新增成功！新增图书信息如下：\n";
     printHeader();
     printBook(node);
 }

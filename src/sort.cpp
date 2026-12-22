@@ -18,9 +18,9 @@
 // 保存结点的数据域（不含 next）
 struct BookData {
     int id;
-    std::string name, author, press;
+    string name, author, press;
     double price;
-    std::string borrowerNo;
+    string borrowerNo;
     bool borrowed;
     int borrowCount;
 };
@@ -50,8 +50,8 @@ static void apply(book *p, const BookData &d) {
  * 相等时不交换（判断用的是严格大于），所以同价的两条记录保持录入顺序 —— 稳定排序。
  */
 static void insertionSort(book *head, bool byPrice) {
-    std::vector<book*> nodes;
-    for (book *p = head->next; p != NULL; p = p->next) nodes.push_back(p);
+    vector<book*> nodes;
+    for (book *p = head->next; p != nullptr; p = p->next) nodes.push_back(p);
 
     for (size_t i = 1; i < nodes.size(); ++i) {
         BookData key = capture(nodes[i]);
@@ -69,46 +69,46 @@ static void insertionSort(book *head, bool byPrice) {
 
 // 按编号排序
 void sortById(book *head) {
-    if (head->next == NULL) {                  // 空表：没有数据可排
-        std::cout << "图书馆里没有书，无法排序！\n";
+    if (head->next == nullptr) {                  // 空表：没有数据可排
+        cout << "图书馆里没有书，无法排序！\n";
         return;
     }
-    if (head->next->next == NULL) {            // 只有 1 条记录：无需排序
-        std::cout << "当前只有 1 条记录，无需排序，内容如下：\n";
+    if (head->next->next == nullptr) {            // 只有 1 条记录：无需排序
+        cout << "当前只有 1 条记录，无需排序，内容如下：\n";
         printBooks(head);
         return;
     }
     insertionSort(head, false);
-    std::cout << "按编号排序完成（升序）：\n";
+    cout << "按编号排序完成（升序）：\n";
     printBooks(head);
 }
 
 // 按价格排序
 void sortByPrice(book *head) {
-    if (head->next == NULL) {
-        std::cout << "图书馆里没有书，无法排序！\n";
+    if (head->next == nullptr) {
+        cout << "图书馆里没有书，无法排序！\n";
         return;
     }
-    if (head->next->next == NULL) {
-        std::cout << "当前只有 1 条记录，无需排序，内容如下：\n";
+    if (head->next->next == nullptr) {
+        cout << "当前只有 1 条记录，无需排序，内容如下：\n";
         printBooks(head);
         return;
     }
     insertionSort(head, true);
-    std::cout << "按价格排序完成（升序）：\n";
+    cout << "按价格排序完成（升序）：\n";
     printBooks(head);
 }
 
 // 进入排序子菜单
 void sort(book *head) {
     while (true) {
-        std::cout << "\n---- 图书排序 ----\n";
-        std::cout << "1-按编号排序  2-按价格排序  0-返回上级\n";
+        cout << "\n---- 图书排序 ----\n";
+        cout << "1-按编号排序  2-按价格排序  0-返回上级\n";
         int choice = readInt("请选择：");
         if (choice == 1) sortById(head);
         else if (choice == 2) sortByPrice(head);
         else if (choice == 0) break;
-        else std::cout << "输入有误，请重新输入！\n";
+        else cout << "输入有误，请重新输入！\n";
         if (choice != 0) pauseScreen();
     }
 }
