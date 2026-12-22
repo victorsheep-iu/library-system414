@@ -1,3 +1,7 @@
+/**
+ * main.cpp —— 主程序：菜单调度、启动加载与退出保存
+ * 采用模块化设计，主函数只负责串起流程，各功能实现放在独立源文件中。
+ */
 #include "book.h"
 #include <iostream>
 #include <string>
@@ -6,11 +10,6 @@
 #include <windows.h>
 #endif
 
-/**
- * 图书管理系统 主程序
- * 采用模块化设计，主函数仅负责菜单调度与数据加载/保存，
- * 各功能模块分别在独立源文件中实现。
- */
 int main() {
 #ifdef _WIN32
     // Windows 控制台默认使用 GBK(936)，这里切换为 UTF-8，保证中文输出正常显示
@@ -18,7 +17,7 @@ int main() {
     SetConsoleCP(CP_UTF8);
 #endif
 
-    const std::string dataFile = "data/books.txt";
+    const string dataFile = "data/books.txt";
 
     // 启动时从文件加载初始数据
     book *head = reader(dataFile);
@@ -31,11 +30,11 @@ int main() {
 
         if (choice == 0) {
             if (dirty) {
-                std::cout << "检测到数据有改动，是否保存到文件？(1-保存 0-不保存)：";
+                cout << "检测到数据有改动，是否保存到文件？(1-保存 0-不保存)：";
                 int save = readInt("");
                 if (save == 1) infoToFile(head, dataFile);
             }
-            std::cout << "感谢使用，再见！\n";
+            cout << "感谢使用，再见！\n";
             break;
         }
 
@@ -49,7 +48,7 @@ int main() {
         case 7: returnBook(head); dirty = true; break;
         case 8: statistics(head); break;
         case 9: infoToFile(head, dataFile); dirty = false; break;
-        default: std::cout << "输入有误，请输入 0~9 之间的数字！\n"; break;
+        default: cout << "输入有误，请输入 0~9 之间的数字！\n"; break;
         }
         if (choice != 0) pauseScreen();
     }

@@ -3,6 +3,9 @@
 
 #include <string>
 
+// 课程项目统一使用标准命名空间，声明与调用都不再写 std:: 前缀
+using namespace std;
+
 /**
  * 图书结点结构体（单链表）
  * 数据域：编号、书名、作者、出版社、价格、借阅人编号、借阅标志、累计借阅次数
@@ -10,11 +13,11 @@
  */
 typedef struct libraryBook {
     int id;                      // 图书编号
-    std::string name;            // 书名
-    std::string author;          // 作者
-    std::string press;           // 出版社
+    string name;            // 书名
+    string author;          // 作者
+    string press;           // 出版社
     double price;                // 价格
-    std::string borrowerNo;      // 借阅人编号，"0" 表示未借出
+    string borrowerNo;      // 借阅人编号，"0" 表示未借出
     bool borrowed;               // 借阅标志，true 表示已借出
     int borrowCount;             // 累计借阅次数（特色功能用）
     struct libraryBook *next;    // 指向下一个结点
@@ -52,14 +55,14 @@ book* returnBook(book *head);                   // 归还图书
 void statistics(book *head);                    // 借阅统计与报表
 
 /* ===== 文件模块 ===== */
-book* reader(const std::string &filename);      // 从文件读取图书信息，返回头结点
-void infoToFile(book *head, const std::string &filename); // 将图书信息写入文件
+book* reader(const string &filename);      // 从文件读取图书信息，返回头结点
+void infoToFile(book *head, const string &filename); // 将图书信息写入文件
 void freeList(book *head);                      // 释放链表内存
 
 /* ===== 工具函数 ===== */
 void pauseScreen();                             // 暂停并等待用户按键
-int readInt(const std::string &prompt);         // 安全读取整数，输入非法时提示重输
-double readDouble(const std::string &prompt);   // 安全读取浮点数
-std::string trim(const std::string &s);         // 去除字符串首尾空白
+int readInt(const string &prompt);         // 安全读取整数，输入非法时提示重输
+double readDouble(const string &prompt);   // 安全读取浮点数
+string trim(const string &s);         // 去除字符串首尾空白
 
 #endif
