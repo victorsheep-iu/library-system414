@@ -171,3 +171,36 @@ void statistics(book *head) {
     if (!any) cout << "  当前没有借出的图书。\n";
     cout << "================================\n";
 }
+
+/**
+ * 特色功能：借阅人情况查询
+ * 输入借书人编号，输出该借书人当前所借的全部图书；无在借记录时输出“没有借书”。
+ * 只读链表，不修改任何结点或数据文件。
+ */
+void queryBorrower(book *head) {
+    cout << "\n========== 借阅人情况查询 ==========\n";
+    cout << "请输入借书人编号：";
+    string no; getline(cin, no);
+    no = trim(no);
+    if (no.empty()) {
+        cout << "借书人编号不能为空！\n";
+        return;
+    }
+
+    vector<book*> borrowedBooks;
+    book *p = head->next;
+    while (p != nullptr) {
+        if (p->borrowed && p->borrowerNo == no) borrowedBooks.push_back(p);
+        p = p->next;
+    }
+
+    if (borrowedBooks.empty()) {
+        cout << "没有借书\n";
+        return;
+    }
+
+    cout << "借书人 " << no << " 当前共借 " << borrowedBooks.size() << " 本图书：\n";
+    printHeader();
+    for (book *bk : borrowedBooks) printBook(bk);
+    cout << "================================\n";
+}
