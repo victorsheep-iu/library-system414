@@ -238,3 +238,38 @@ void borrowerOverview(book *head) {
     }
     cout << "================================\n";
 }
+
+/**
+ * 特色功能：借阅数据一致性检查
+ * 只读扫描链表，检出“已借出但借书人编号缺失”“未借出但残留借书人编号”
+ * 及“累计借阅次数为负”三类异常，便于管理员核对数据文件。
+ */
+void checkBorrowConsistency(book *head) {
+    cout << "\n========== 借阅数据一致性检查 ==========\n";
+    int issues = 0;
+    book *p = head->next;
+    while (p != nullptr) {
+        string no = trim(p->borrowerNo);
+        if (p->borrowed && (no.empty() || no == "0")) {
+            cout << "  [异常] 编号 " << p->id << "《" << p->name
+                      << "》：已借出但借书人编号为空或 0\n";
+            issues++;
+        } else if (!p->borrowed && !no.empty() && no != "0") {
+            cout << "  [异常] 编号 " << p->id << "《" << p->name
+                      << "》：未借出但残留借书人编号 " << no << "\n";
+            issues++;
+        }
+        if (p->borrowCount < 0) {
+            cout << "  [异常] 编号 " << p->id << "《" << p->name
+                      << "》：累计借阅次数为负（" << p->borrowCount << "）\n";
+            issues++;
+        }
+        p = p->next;
+    }
+    if (issues == 0) {
+        cout << "未发现异常，借阅数据一致。\n";
+    } else {
+        cout << "共发现 " << issues << " 处异常，建议核对数据文件。\n";
+    }
+    cout << "================================\n";
+}
