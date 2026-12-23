@@ -49,7 +49,8 @@ int main() {
         case 8: statistics(head); break;
         case 9: infoToFile(head, dataFile); dirty = false; break;
         case 10: queryBorrower(head); break;
-        default: cout << "输入有误，请输入 0~10 之间的数字！\n"; break;
+        case 11: borrowerOverview(head); break;
+        default: cout << "输入有误，请输入 0~11 之间的数字！\n"; break;
         }
         if (choice != 0) pauseScreen();
     }

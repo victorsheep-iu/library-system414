@@ -204,3 +204,37 @@ void queryBorrower(book *head) {
     for (book *bk : borrowedBooks) printBook(bk);
     cout << "================================\n";
 }
+
+/**
+ * 特色功能：在借情况总览（按借书人分组）
+ * 一次列出所有有在借图书的借书人、在借册数与书名清单，只读不改数据。
+ */
+void borrowerOverview(book *head) {
+    cout << "\n========== 在借情况总览 ==========\n";
+    map<string, vector<book*>> group;
+    int totalBorrowed = 0;
+    book *p = head->next;
+    while (p != nullptr) {
+        if (p->borrowed) {
+            string key = p->borrowerNo.empty() ? "（空）" : p->borrowerNo;
+            group[key].push_back(p);
+            totalBorrowed++;
+        }
+        p = p->next;
+    }
+    if (group.empty()) {
+        cout << "当前没有借出的图书。\n";
+        return;
+    }
+    cout << "当前共有 " << totalBorrowed << " 本图书借出，涉及 "
+              << group.size() << " 位借书人。\n";
+    cout << "----------------------------------------\n";
+    for (auto &entry : group) {
+        cout << "借书人 " << entry.first << "：在借 " << entry.second.size() << " 本\n";
+        for (book *bk : entry.second) {
+            cout << "  " << bk->id << " 《" << bk->name << "》 ￥"
+                      << fixed << setprecision(2) << bk->price << "\n";
+        }
+    }
+    cout << "================================\n";
+}

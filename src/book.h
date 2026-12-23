@@ -52,6 +52,7 @@ book* returnBook(book *head);                   // 归还图书
 /* ===== 统计模块（特色功能） ===== */
 void statistics(book *head);                    // 借阅统计与报表
 void queryBorrower(book *head);                 // 借阅人情况查询（按借书人编号查在借图书）
+void borrowerOverview(book *head);              // 在借情况总览（按借书人分组）
 
 /* ===== 文件模块 ===== */
 book* reader(const string &filename);      // 从文件读取图书信息，返回头结点
